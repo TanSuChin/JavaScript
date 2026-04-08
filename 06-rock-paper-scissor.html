@@ -1,0 +1,274 @@
+<!--<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rock Paper Scissor</title>
+    <style>
+    </style>
+  </head>
+  <body>
+    <p>Rock Paper Scissor</p>
+    <button onclick ="
+    const randomNumber = Math.random();
+    let computerMove = '';
+
+    if(randomNumber >= 0 && randomNumber <1/3) {
+      computerMove = 'rock';
+    } else if (randomNumber < 2/3) {
+      computerMove = 'paper';
+    } else if (randomNumber >= 2/3) {
+      computerMove = 'scissor';
+    }
+
+    let result = '';
+
+    if(computerMove === 'rock') {
+      result = 'Tie';
+    } else if (computerMove === 'paper') {
+      result = 'you lose';
+    } else {
+      result = 'you win';
+    }
+
+    alert(`You picked rock. Computer picked ${computerMove}. ${result}`);
+    ">Rock</button>
+
+    <button onclick = "
+    const randomNumber = Math.random();
+    let computerMove = '';
+
+    if(randomNumber >= 0 && randomNumber <1/3) {
+      computerMove = 'rock';
+    } else if (randomNumber < 2/3) {
+      computerMove = 'paper';
+    } else if (randomNumber >= 2/3) {
+      computerMove = 'scissor';
+    }
+
+    let result = '';
+
+    if(computerMove === 'rock') {
+      result = 'you win';
+    } else if (computerMove === 'paper') {
+      result = 'tie';
+    } else {
+      result = 'you lose';
+    }
+
+    alert(`You picked paper. Computer picked ${computerMove}. ${result}`);
+    ">Paper</button>
+
+    <button onclick="
+    const randomNumber = Math.random();
+    let computerMove = '';
+ 
+
+    if(randomNumber >= 0 && randomNumber <1/3) {
+      computerMove = 'rock';
+    } else if (randomNumber < 2/3) {
+      computerMove = 'paper';
+    } else if (randomNumber >= 2/3) {
+      computerMove = 'scissor';
+    }
+
+    let result = '';
+
+    if(computerMove === 'rock') {
+      result = 'you lose';
+    } else if (computerMove === 'paper') {
+      result = 'you win';
+    } else {
+      result = 'tie';
+    }
+
+    alert(`You picked scissor. Computer picked ${computerMove}. ${result}`);
+    ">Scissor</button>
+    
+    <script>
+      
+    </script>
+  </body>
+</html>
+-->
+
+<!-- 
+Math.random() generate range 0 <= number < 1
+variable created inside {} or inside an onclick 
+means created inside scope which can only use those var in it, not outside, outside need to create another one
+-->
+
+<!--use chatgpt to upgrade rock paper scissors-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rock Paper Scissors</title>
+    <style>
+      body {
+        background-color: lightpink;
+      }
+      .rock {
+        background-color: lightyellow;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px 5px 10px;
+        cursor: pointer;
+        transition: 0.3s; /*give slow motion when click look smooth movement*/
+        margin: 10px;
+        box-shadow: 0px 5px 0px lightgrey;
+        font-weight: bold;
+        
+      }
+      .rock:hover {
+        /*box-shadow: 1px 3px 3px rgba(73, 71, 71, 0.3); /*X Y blur color (red green blue alpha aka transparency which value can only be 0-1*/
+        /*transform: translateY(-2px); /*move button upwards like floating in y direction*/
+      }
+      .rock:active {
+        transform: translate(0px, 2px); /*move button smoothly by 2px x y direction*/
+        box-shadow: none;
+      }
+
+      .paper {
+        background-color: lightyellow;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px 5px 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin: 10px;
+        font-weight: bold;
+      }
+
+      .paper:hover {
+        box-shadow: 1px 3px 3px rgba(73, 71, 71, 0.3);
+        transform: translateY(-2px);
+      }
+      .paper:active {
+        transform: translate(2px, 2px); /*move button smoothly by 2px x y direction*/
+        box-shadow: none;
+      }
+
+      .scissors {
+        background: lightyellow;
+        border-radius: 6px;
+        padding: 5px 10px 5px 10px;
+        border: none;
+        font-weight: bold;
+
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);   /* bottom shadow */
+          /*0 -2px 3px rgba(98, 97, 97, 0.5); /* top highlight */
+
+        transition: 0.3s;
+      }
+      .scissors:active {
+        box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.2); /*inset make the shadow inside element*/
+        transform: translateY(1px);
+      }
+
+      .result {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: palevioletred;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0px 4px 10px black;
+        min-height: 50px;
+      }
+
+      .score {
+        font-weight: bold;
+        font-size: 18px;
+        background-color: palevioletred;
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        min-height: 50px;
+        box-shadow: inset 0px 5px 10px black; 
+      }
+
+      .win  {
+        color: rgb(225, 255, 0);
+      }
+      .lose {
+        color: blue;
+      }
+      .tie {
+        color: chartreuse;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Rock Paper Scissors</h2>
+    <button class="rock" onclick="play('rock')">Rock</button>
+    <button class="paper" onclick="play('paper')">Paper</button>
+    <button class="scissors" onclick="play('scissors')">Scissors</button>
+
+    <div class="result" id="result">Result</div> <!--every round change value, not store data-->
+    <div class="score" id="score">Score</div> <!--updates every round, store data-->
+    <!--id is used for tracking to update the result n score using getElementById()-->
+    <script>
+      
+        //set score object 
+        let score = {
+          win: 0,
+          lose: 0,
+          tie: 0
+        };
+
+        function play(playerMove) {
+          //set computerMove
+          let randomNumber = Math.random();
+          let computerMove = '';
+
+          if (randomNumber < 1/3) {
+            computerMove = 'rock';
+          } else if (randomNumber < 2/3) {
+            computerMove = 'paper';
+          } else {
+            computerMove = 'scissors';
+          }
+
+          let result = '';
+
+          if (computerMove === playerMove) {
+            result = 'tie';
+            score.tie++; //object score, increase value tie by 1
+          }
+          else if (
+            (playerMove === 'rock' && computerMove === 'scissors') ||
+            (playerMove === 'paper' && computerMove === 'rock') ||
+            (playerMove === 'scissor' && computerMove === 'paper') 
+          )
+          {
+            result = 'win';
+            score.win++;
+          }
+          else {
+            result = 'lose';
+            score.lose++;
+          }
+
+          /*we wan the word win lose tie to be colored, we need css to define the colors and 
+          js to choose which color to apply to which*/
+
+          /*document.getElementById('result').innerText = 
+          `You picked ${playerMove}, computer picked ${computerMove}. You ${result}`;*/
+          document.getElementById('score').innerText =
+          `Your score ${score.win} | Computer score ${score.lose} | Tie ${score.tie}`;
+         
+          /*find id 'result' then store the value in resultElement*/
+          const resultElement = document.getElementById('result'); 
+          /*update wha the user sees on screen*/
+          resultElement.innerText = 
+          `You picked ${playerMove}, computer picked ${computerMove}. You ${result}`;
+
+          /*reset class, remove all existing classes keep only 'result'*/
+          resultElement.className = 'result';
+
+          /*add new class dynamically based on the result value*/
+          resultElement.classList.add(result);
+
+        }
+
+    </script>
+  </body>
+</html>
